@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invoice Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Invoice Builder</h1>
+      <div class="actions">
+        <button id="generateBtn">Generate Invoice</button>
+        <button id="printBtn">Print Invoice</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-panel">
+        <form id="invoiceForm">
+          <h2>Company / Invoice Details</h2>
+          <div class="row">
+            <label>Company Name<br><input name="companyName" placeholder="Add Company Name"></label>
+            <label>Company Address<br><input name="companyAddress" placeholder="Add Address"></label>
+          </div>
+          <div class="row">
+            <label>Mobile / Phone<br><input name="companyPhone" placeholder="+91 999999999"></label>
+            <label>Email<br><input name="companyEmail" placeholder="company@email.com"></label>
+          </div>
+
+          <h3>Billing Details</h3>
+          <div class="row">
+            <label>Bill To (Name)<br><input name="billName" placeholder="Customer name"></label>
+            <label>Billing Address<br><input name="billAddress" placeholder="Billing address"></label>
+          </div>
+
+          <h3>Invoice Meta</h3>
+          <div class="row">
+            <label>Invoice No<br><input name="invoiceNo" value="INV-001"></label>
+            <label>Invoice Date<br><input type="date" name="invoiceDate"></label>
+            <label>Due Date<br><input type="date" name="dueDate"></label>
+          </div>
+
+          <h3>Items</h3>
+          <table id="itemsTable" class="items-table">
+            <thead>
+              <tr>
+                <th>Sr.</th>
+                <th>Description</th>
+                <th>HSN/SAC</th>
+                <th>Qty</th>
+                <th>Unit</th>
+                <th>List Price</th>
+                <th>Disc (%)</th>
+                <th>Tax (%)</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody">
+            </tbody>
+          </table>
+          <button id="addItemBtn" type="button">Add Item</button>
+
+          <h3>Totals & Bank</h3>
+          <div class="row">
+            <label>Discount (overall)<br><input name="overallDiscount" type="number" value="0"></label>
+            <label>Bank Name<br><input name="bankName" placeholder="ICICI Bank"></label>
+            <label>Account Number<br><input name="bankAccount" placeholder="123456789"></label>
+          </div>
+
+          <h3>Terms & Notes</h3>
+          <textarea name="terms" rows="4" placeholder="Terms and conditions"></textarea>
+        </form>
+      </section>
+
+      <section class="preview-panel">
+        <div id="invoicePreview" class="invoice">
+          <!-- Rendered invoice will appear here -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
